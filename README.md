@@ -387,13 +387,9 @@ happy to go deeper on any of it.
 
 ## Contributing
 
-Issues and pull requests are welcome. If you are adding a script:
-
-- Keep it self-contained. No shared helpers, no install step.
-- Put a header comment at the top covering purpose, prerequisites, usage and risk.
-- Make destructive behaviour opt-in, and check for root before you do anything.
-- Run `shellcheck` over shell scripts before you open the pull request.
-- Add a row to the contents table and a section to this file.
+Issues and pull requests are welcome. How to propose a change, the commit
+format and what a new script needs are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+AI agents working on the repository follow [`AGENTS.md`](AGENTS.md) as well.
 
 ## Licence
 
