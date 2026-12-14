@@ -45,7 +45,8 @@ most cases rather than asking a lot of questions.
 
 ## Requirements
 
-Nothing here needs installing as a package.
+Nothing needs installing before a script runs. Where a package is part of the
+job, the script installs it itself.
 
 - **`vmx2pve.py`** — Python 3.8 or later, no third-party modules. Run it on the
   Proxmox VE host.
@@ -58,7 +59,7 @@ Nothing here needs installing as a package.
 ## Getting them onto a host
 
 ```bash
-git clone https://github.com/<your-account>/Toybox.git
+git clone https://github.com/croit/Toybox.git
 cd Toybox
 chmod +x *.sh vmx2pve.py
 ```
@@ -372,7 +373,8 @@ Anything new here should follow the same rules:
   one twice does not make things worse.
 - Destructive behaviour is dry-run by default or gated behind an explicit flag.
 - Config files are backed up with a timestamp before being edited.
-- British English throughout, with the odd Yorkshire word in the output.
+- A script runs as it is copied: no install step and no third-party module.
+- British English throughout.
 
 ## Support and consultancy
 
@@ -382,8 +384,9 @@ sales: <https://croit.io>. Work done under an engagement comes with defined scop
 and terms, which is the difference that matters — see
 [Disclaimer and liability](#disclaimer-and-liability).
 
-Questions about the scripts themselves belong in an issue on this repository. I am
-happy to go deeper on any of it.
+Questions about the scripts themselves belong in an issue on this repository.
+Security problems do not: report them privately as described in
+[`SECURITY.md`](.github/SECURITY.md).
 
 ## Contributing
 
@@ -399,20 +402,21 @@ GNU General Public License version 2 (GPL-2.0-only). The full text is in
 Every script carries a matching `SPDX-License-Identifier: GPL-2.0-only` tag and
 copyright line in its header.
 
-## Author
+## Authors
 
-Written by Damien Dye / croit GmbH, with Claude AI assistance.
+Toybox is maintained by engineers at [croit](https://croit.io). Each script
+names its author in its header, and says so where it was written with AI
+assistance. Every change is reviewed by a maintainer before it reaches `main`.
 
-Everything here was reviewed and tested by hand before it was published.
-
-Damien Dye — <https://blogs.damiendye.uk> · croit — <https://croit.io>
+Toybox was started by Damien Dye, who writes about several of these scripts
+at <https://blogs.damiendye.uk>.
 
 ## Disclaimer and liability
 
 These scripts are published as-is. There is no warranty of any kind, express or
 implied, and no guarantee that any of them is fit for your environment.
 
-They are written by a croit engineer, but they are not a croit product. They are
+They are written by croit engineers, but they are not a croit product. They are
 not covered by any croit support agreement, subscription or service level
 agreement. Nothing here has been validated against your hardware, your network or
 your data.

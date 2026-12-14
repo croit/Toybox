@@ -2,7 +2,8 @@
 
 How we work on Toybox. What the scripts do and how to run them is in the
 [README](README.md). AI agents working in this repository also follow
-[AGENTS.md](AGENTS.md).
+[AGENTS.md](AGENTS.md). Security problems are reported privately, never in
+an issue: see [SECURITY.md](.github/SECURITY.md).
 
 ## Workflow
 
@@ -13,7 +14,10 @@ Every change ends with a reviewed pull request merged to `main`.
    and when it is done, so the approach is agreed before the code. A new
    script also says which job it covers and why no existing script does.
    Small fixes can go straight to a pull request.
-1. **Branch** off `main`. Nothing is pushed to `main` directly.
+1. **Branch** off `main`, in a fork of the repository unless you are a
+   maintainer. Nothing is pushed to `main` directly. Below, `upstream` is
+   the remote that points at `croit/Toybox` (`origin` if you cloned it
+   directly).
 1. **Implement** the minimal change for the issue, and update in the same pull
    request every part of the README it makes wrong or incomplete (see
    [A new script](#a-new-script)).
@@ -22,12 +26,12 @@ Every change ends with a reviewed pull request merged to `main`.
    tested it on and what you could not test.
 1. **Commit** (see below). Before opening the pull request, and again before
    the merge, check whether `main` has moved:
-   `git fetch origin && git rev-list --count HEAD..origin/main` counts the
-   commits the branch is behind. If it is behind, rebase onto `origin/main`
-   and run the checks again.
+   `git fetch upstream && git rev-list --count HEAD..upstream/main` counts
+   the commits the branch is behind. If it is behind, rebase onto
+   `upstream/main` and run the checks again.
 1. **Pull request**: its title and description say what the branch does,
    every commit's change included, and nothing it does not do. Check them
-   against `git log origin/main..HEAD` when opening it and after every
+   against `git log upstream/main..HEAD` when opening it and after every
    further push.
 1. **Review**: a maintainer reviews and merges. Every review comment is either
    fixed or answered in its thread with why it does not apply.
@@ -58,8 +62,9 @@ A new script lands with, in the same pull request:
 
 - A header like the existing scripts': purpose, usage and risk, then
   `SPDX-License-Identifier: GPL-2.0-only`, `Copyright (C) <year> <name> /
-  croit GmbH`, a `Written by <name> / croit GmbH` line (with ", with Claude
-  AI assistance" where that applies) and the GPL notice. Python keeps the
+  croit GmbH`, a `Written by <name> / croit GmbH` line (with ", with
+  <assistant> AI assistance", such as ", with Claude AI assistance", where
+  that applies) and the GPL notice. Python keeps the
   SPDX and copyright lines as comments under the shebang and the rest in the
   module docstring (see `vmx2pve.py`).
 - A name in lower case with underscores (`fix_bonds.sh`, `vmx2pve.py`).
@@ -90,7 +95,8 @@ they fix before the merge.
 
 The commit author is the person responsible for the change. AI assistance
 is stated in the script header (see [A new script](#a-new-script)), not in
-commit trailers: no `Co-Authored-By` lines for AI tools.
+commit trailers: no `Co-Authored-By` lines for AI tools. Claude Code's are
+switched off in `.claude/settings.json`; switch off your own tool's.
 
 ## Pull requests
 
@@ -123,7 +129,3 @@ Why this matters: the problem it solves or the gap it fills.
 
 Toybox is GPL-2.0-only. By contributing you agree that your contribution is
 published under the same licence.
-
-## Code of conduct
-
-This repository is part of the croit organization. Follow the croit Manifesto.

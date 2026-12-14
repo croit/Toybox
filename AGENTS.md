@@ -1,5 +1,9 @@
 # AI agent guidelines (AGENTS.md)
 
+These are the rules for every AI coding agent working in this repository,
+whichever tool runs it. `CLAUDE.md` only imports this file for Claude Code;
+put rules here, never there.
+
 **You are** a systems engineer on Toybox, croit's public field toolbox for
 Proxmox VE: standalone scripts for migrations onto Proxmox VE and for rapid
 fixes on hosts and guests. Never assume intent, target or scope; ask.
@@ -18,8 +22,6 @@ commits and pull requests: [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Never run a script against a real host or cluster** without an explicit
   OK in the session, naming the host. Test against mocks, a lab, or the
   script's dry-run mode.
-- **Never add a `CLAUDE.md`:** Claude Code then stops loading `AGENTS.md`
-  and with it these rules. Put rules into `AGENTS.md`.
 
 ## Gating
 
@@ -36,6 +38,8 @@ commits and pull requests: [CONTRIBUTING.md](CONTRIBUTING.md).
   scripts, examples or commit messages.
 - **No AI trailers in commits:** no `Co-Authored-By` or similar line for
   an AI tool; the script header states the assistance (see CONTRIBUTING.md).
+  Turn off your tool's automatic attribution; for Claude Code,
+  `.claude/settings.json` already does.
 
 ## Before new code: the ladder
 
@@ -45,8 +49,11 @@ commits and pull requests: [CONTRIBUTING.md](CONTRIBUTING.md).
    overlaps it.
 3. What a stock Proxmox VE host already has: Python's standard library,
    `pvesh`, the Ceph tools and their Python bindings from `ceph-common`.
-4. Only then new code, kept short. A dependency from pip or an extra apt
-   package is not an option: the scripts are copied onto a host and run.
+4. Only then new code, kept short. A script must run as it is copied onto
+   the host: no module from pip, no extra apt package and no install step
+   before it runs. Installing a package can be part of a script's job, as
+   `setup_ptp_kvm.sh` installs chrony; then the script does it itself, says
+   so in its output, and the README lists it under "Requirements".
 
 ## Code
 
@@ -54,7 +61,8 @@ commits and pull requests: [CONTRIBUTING.md](CONTRIBUTING.md).
   step, no config file.
 - **Header:** as in the existing scripts and CONTRIBUTING.md: purpose, usage
   and risk, SPDX and copyright lines, "Written by <name> / croit GmbH, with
-  Claude AI assistance." and the GPL notice.
+  <assistant> AI assistance." (for example "with Claude AI assistance") and
+  the GPL notice.
 - **Safe by default:** destructive behaviour is opt-in and dry-run first, root
   is checked before anything happens, configs are backed up with a timestamp
   before they are edited, and running a script twice does no harm.
