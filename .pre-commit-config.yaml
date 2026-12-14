@@ -1,0 +1,41 @@
+# Local checks for Toybox, run on every commit. Setup: CONTRIBUTING.md.
+default_install_hook_types: [pre-commit, commit-msg]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: detect-private-key
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1
+    hooks:
+      - id: shellcheck
+
+  - repo: local
+    hooks:
+      - id: py-compile
+        name: Compile Python scripts
+        entry: python3 -m py_compile
+        language: system
+        types: [python]
+      - id: py-help
+        name: Run --help of Python scripts
+        entry: sh -c 'for f in "$@"; do python3 "$f" --help >/dev/null || exit 1; done' --
+        language: system
+        types: [python]
+      - id: no-ai-trailer
+        name: Reject AI co-author trailers
+        # AI assistance goes in the script header, not in commit trailers.
+        entry: '(?i)^co-authored-by:.*(claude|anthropic|copilot|cursor|codex|chatgpt|openai|gemini|aider|devin)'
+        language: pygrep
+        stages: [commit-msg]

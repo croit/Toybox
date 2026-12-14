@@ -38,10 +38,29 @@ Every change ends with a reviewed pull request merged to `main`.
 
 ## Checks
 
-There is no CI and no hook yet, so run these yourself before you push:
+There is no CI yet. [pre-commit](https://pre-commit.com) runs the checks on
+every commit; set it up once per clone:
 
-- Shell scripts: `shellcheck <script>.sh`, clean.
-- Python scripts: `python3 -m py_compile <script>.py`, and `--help` runs.
+```bash
+apt install pre-commit        # or: pipx install pre-commit
+pre-commit install
+```
+
+On each commit it runs, on the files the commit changes:
+
+- `shellcheck` on shell scripts, which must come out clean.
+- `python3 -m py_compile` on Python scripts, and their `--help`.
+- [gitleaks](https://github.com/gitleaks/gitleaks) and `detect-private-key`
+  for secrets, with a rule for Proxmox API tokens in `.gitleaks.toml`.
+- Checks for large files, merge conflict markers and broken JSON or YAML.
+- On the commit message: no `Co-Authored-By` line for an AI tool.
+
+`pre-commit run --all-files` runs them on the whole repository. The first
+run downloads the tools, Go for gitleaks included. Do not skip the hooks
+with `--no-verify`; if one is wrong, fix the hook in the same pull request.
+
+Run these yourself as well:
+
 - PowerShell scripts: `Invoke-ScriptAnalyzer <script>.ps1`, if you have
   PSScriptAnalyzer.
 - Run the script in its dry-run or read-only mode on a lab host and read the

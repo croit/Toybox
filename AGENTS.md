@@ -36,6 +36,8 @@ commits and pull requests: [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Agents never merge.** A maintainer reviews and merges.
 - **Never commit secrets:** no passwords, tokens, keys or keyrings in
   scripts, examples or commit messages.
+- **Never skip the pre-commit hooks** (`--no-verify`). When one fails, fix
+  the cause, or say why the hook is wrong.
 - **No AI trailers in commits:** no `Co-Authored-By` or similar line for
   an AI tool; the script header states the assistance (see CONTRIBUTING.md).
   Turn off your tool's automatic attribution; for Claude Code,
