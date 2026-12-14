@@ -374,6 +374,8 @@ Anything new here should follow the same rules:
 - Destructive behaviour is dry-run by default or gated behind an explicit flag.
 - Config files are backed up with a timestamp before being edited.
 - A script runs as it is copied: no install step and no third-party module.
+- Python scripts parse their arguments before anything else, so `--help`
+  works on any machine, Proxmox VE or not.
 - British English throughout.
 
 ## Support and consultancy

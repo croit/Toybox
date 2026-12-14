@@ -73,7 +73,10 @@ commits and pull requests: [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Python** 3.8 or later, type hints on signatures, subprocesses with an
   argument list (never `shell=True`) and a timeout. The result goes to
   stdout; `Warning:` and `Error:` lines go to stderr. Exit codes are listed
-  in the docstring: 0 success, 1 failure, 2 invalid arguments.
+  in the docstring: 0 success, 1 failure, 2 invalid arguments. Arguments
+  are parsed before anything else, so `--help` runs on any machine (the
+  pre-commit hook runs it); modules that only exist on a host, such as
+  `rados`, are imported inside the functions that use them.
 - **Untrusted text:** guest names, descriptions, pool comments and anything
   else a tenant can set are stripped of control characters before they reach
   a terminal, and CSV output is guarded against formula injection.
