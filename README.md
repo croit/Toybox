@@ -41,6 +41,12 @@ most cases rather than asking a lot of questions.
 | [`setup_ptp_kvm.sh`](#setup_ptp_kvmsh) | Linux KVM guest | Configures `ptp_kvm` and chrony so the guest takes time from its host |
 | [`create_arc_virtual_functions.sh`](#create_arc_virtual_functionssh) | Proxmox VE host | Sets up Intel Arc Pro virtual functions for Virtual Desktop Infrastructure (VDI) |
 
+**Reporting — storage use, snapshots and leftovers**
+
+| Script | Runs on | What it does |
+| --- | --- | --- |
+| [`pve_storage_report.py`](docs/pve_storage_report.md) | Proxmox VE host | Reports on guest storage on RBD, ZFS, LVM, Btrfs, directory, NFS and CIFS storages: the space each guest uses with and without snapshots; every snapshot with its age, owner and the space it holds, including orphaned snapshots; and orphaned disks |
+
 ---
 
 ## Requirements
@@ -50,6 +56,10 @@ job, the script installs it itself.
 
 - **`vmx2pve.py`** — Python 3.8 or later, no third-party modules. Run it on the
   Proxmox VE host.
+- **`pve_storage_report.py`** — Python 3.8 or later. Run it as root on any node
+  of the cluster, from a file. Sizes on RBD need `python3-rados` and
+  `python3-rbd`, which come with `ceph-common` on every Proxmox VE host. Local
+  storages of other nodes are read over the cluster's root SSH.
 - **`Move-IpToVirtio.ps1`** — Windows PowerShell 5.1 or PowerShell 7, as Administrator.
 - **`*.sh`** — Bash 4 or later, as root. `create_arc_virtual_functions.sh` and
   `fix_bonds.sh` expect Proxmox VE. `format_nvme.sh` needs `nvme-cli` and will
@@ -61,7 +71,7 @@ job, the script installs it itself.
 ```bash
 git clone https://github.com/croit/Toybox.git
 cd Toybox
-chmod +x *.sh vmx2pve.py
+chmod +x *.sh *.py
 ```
 
 Or pull a single file down with `curl` or `scp`. None of them depend on the others.
@@ -78,6 +88,7 @@ Or pull a single file down with `curl` or `scp`. None of them depend on the othe
 | `setup_ptp_kvm.sh` | Comments out your existing Network Time Protocol (NTP) sources | It backs up `chrony.conf` first and supports `--check` for a dry run. The host clock becomes your only time source, so discipline the host properly first. |
 | `Move-IpToVirtio.ps1` | Removes the old adapter and can leave the guest unreachable | Run it from the console, not over Remote Desktop Protocol (RDP). `-RemoveOld:$false` keeps the old adapter in place. |
 | `vmx2pve.py` | **Executes `qm` and `pvesm` commands** against the local host after writing the `.conf` | Run it on the target Proxmox VE host, with the VM ID you actually intend to use. |
+| `pve_storage_report.py` | Nothing is changed: it only reads, also on the other nodes it reaches over SSH, and locks no disk, so guests keep running and writing. A run reads every RBD image's object map and walks Btrfs extents, which loads the storage a little | Run big scans outside peak hours, or name the storages with `--storage`. RBD images without `fast-diff` are read object by object; the script names them. Check what `orphaned-disks` lists before you rescan or remove anything. |
 
 ---
 
@@ -362,6 +373,20 @@ guest, then install the VirtIO and Intel Arc Pro drivers inside the guest. Leave
 "Primary GPU" unticked until RDP or an equivalent remote session works, or you
 lose the console.
 
+## `pve_storage_report.py`
+
+Reports on guest storage in the cluster, one command per report: `usage`
+(the space each guest uses, with and without its snapshots), `snapshots`
+(every snapshot, its age, owner and size) and `orphaned-disks` (volumes no
+guest config references). It only reads.
+
+```bash
+python3 pve_storage_report.py usage --sort total
+```
+
+Commands, options, what the sizes mean and how long a run takes:
+[docs/pve_storage_report.md](docs/pve_storage_report.md).
+
 ---
 
 ## Conventions
@@ -376,6 +401,9 @@ Anything new here should follow the same rules:
 - A script runs as it is copied: no install step and no third-party module.
 - Python scripts parse their arguments before anything else, so `--help`
   works on any machine, Proxmox VE or not.
+- Reports treat guest names, descriptions and comments as untrusted: control
+  characters are stripped before they reach a terminal, and CSV cells are
+  guarded against formula injection.
 - British English throughout.
 
 ## Support and consultancy
