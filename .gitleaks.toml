@@ -1,0 +1,10 @@
+# Gitleaks settings for Toybox: the default rules, plus API tokens of
+# Proxmox VE and Proxmox Backup Server, which the defaults miss.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "proxmox-api-token"
+description = "Proxmox API token: a token ID (user@realm!name) with its secret"
+regex = '''[\w.-]+@[\w.-]+![\w.-]+[\s=:"']{1,10}[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'''
+keywords = ["!"]
