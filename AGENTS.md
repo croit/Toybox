@@ -90,9 +90,11 @@ commits and pull requests: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Documentation
 
-A change updates the README in the same pull request wherever it makes it
-wrong or incomplete: the contents table, "Requirements", "Safety notes" and
-the script's own section. A new script needs all four.
+A change updates the documentation in the same pull request wherever it
+makes it wrong or incomplete: in the README the contents table,
+"Requirements", "Safety notes" and the script's short section, and the
+script's page in `docs/`. A new script needs all five; CONTRIBUTING.md
+says what goes where.
 
 ## How to think
 
@@ -109,5 +111,5 @@ the script's own section. A new script needs all four.
 ## Done
 
 The issue's acceptance criteria are met, the checks in CONTRIBUTING.md pass,
-the script was tested (and the pull request says on what), the README is
-updated, and nothing out of scope changed.
+the script was tested (and the pull request says on what), the README and
+the script's page in `docs/` are updated, and nothing out of scope changed.
