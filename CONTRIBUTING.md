@@ -19,8 +19,8 @@ Every change ends with a reviewed pull request merged to `main`.
    the remote that points at `croit/Toybox` (`origin` if you cloned it
    directly).
 1. **Implement** the minimal change for the issue, and update in the same pull
-   request every part of the README it makes wrong or incomplete (see
-   [A new script](#a-new-script)).
+   request every part of the README and of the script's page in `docs/` it
+   makes wrong or incomplete (see [A new script](#a-new-script)).
 1. **Validate locally** (see [Checks](#checks)), and test the script on a lab
    host or cluster, never on production. Say in the pull request what you
    tested it on and what you could not test.
@@ -88,8 +88,14 @@ A new script lands with, in the same pull request:
   module docstring (see `vmx2pve.py`).
 - A name in lower case with underscores (`fix_bonds.sh`, `vmx2pve.py`).
   PowerShell keeps its Verb-Noun style.
-- A row in the README's contents table, a line under "Requirements", a row in
-  the "Safety notes" table, and its own README section with usage and options.
+- A row in the README's contents table, a line under "Requirements" and a
+  row in the "Safety notes" table.
+- Its documentation in `docs/<script name>.md` (`docs/pve_storage_report.md`):
+  usage, options, and whatever else a user needs, such as what its figures
+  mean. The README gets a short section of its own: what the script does in
+  a few lines, one example and a link to the page. The contents table links
+  to the page as well. Scripts that still have their full documentation in
+  the README keep it there until someone moves it.
 - The README's [Conventions](README.md#conventions): self-contained,
   destructive behaviour opt-in and dry-run first, root checked before anything
   happens, configs backed up before they are edited.
